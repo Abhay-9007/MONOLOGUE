@@ -27,4 +27,10 @@ export default function App(){
     <Route path="today" element={
     <Planner/>
     }/>
-    <Route path="week" element={<Planner week/>}/><Route path="ai" element={<AI/>}/><Route path="analytics" element={<Analytics/>}/><Route path="settings" element={<Settings/>}/></Route><Route path="*" element={<Navigate to="/" replace/>}/></Routes>}
+    <Route path="week" element={<Planner week/>}/>
+    <Route path="ai" element={<AI/>}/>
+    <Route path="analytics" element={<Analytics/>}/>
+    <Route path="settings" element={<Settings/>}/>
+    </Route><Route path="*" element={<Navigate to="/" replace/>}/>
+  </Routes>
+}

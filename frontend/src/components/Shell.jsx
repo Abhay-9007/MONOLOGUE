@@ -1,4 +1,7 @@
-import{NavLink,Outlet,useNavigate}from'react-router-dom';import{LayoutDashboard,ListTodo,CalendarDays,CalendarRange,Sparkles,ChartNoAxesCombined,Settings,LogOut,Menu,X,Command}from'lucide-react';import{useAuth}from'../context/AuthContext';import{useState}from'react';
+import {NavLink,Outlet,useNavigate} from'react-router-dom';
+import {LayoutDashboard,ListTodo,CalendarDays,CalendarRange,Sparkles,ChartNoAxesCombined,Settings,LogOut,Menu,X,Command} from'lucide-react';
+import {useAuth} from'../context/AuthContext';
+import {useState} from'react';
 const links=[['/app','Overview',LayoutDashboard],['/app/tasks','My Tasks',ListTodo],['/app/today','Today',CalendarDays],['/app/week','Weekly Planner',CalendarRange],['/app/ai','MONOLOGUE AI',Sparkles],['/app/analytics','Analytics',ChartNoAxesCombined],['/app/settings','Settings',Settings]];
 export default function Shell(){const{user,logout}=useAuth(),nav=useNavigate(),[open,setOpen]=useState(false);async function signout(){await logout();nav('/login')}
  return <div className="min-h-screen md:flex"><aside className={`${open?'block':'hidden'} md:flex fixed md:sticky top-0 z-30 h-screen w-64 flex-col border-r border-white/10 bg-[#0c0d19] p-5`}>

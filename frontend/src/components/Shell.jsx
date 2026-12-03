@@ -3,7 +3,11 @@ import {LayoutDashboard,ListTodo,CalendarDays,CalendarRange,Sparkles,ChartNoAxes
 import {useAuth} from'../context/AuthContext';
 import {useState} from'react';
 const links=[['/app','Overview',LayoutDashboard],['/app/tasks','My Tasks',ListTodo],['/app/today','Today',CalendarDays],['/app/week','Weekly Planner',CalendarRange],['/app/ai','MONOLOGUE AI',Sparkles],['/app/analytics','Analytics',ChartNoAxesCombined],['/app/settings','Settings',Settings]];
-export default function Shell(){const{user,logout}=useAuth(),nav=useNavigate(),[open,setOpen]=useState(false);async function signout(){await logout();nav('/login')}
+export default function Shell(){
+ const{user,logout}=useAuth(),nav=useNavigate(),[open,setOpen]=useState(false);
+ async function signout(){
+  await logout();
+  nav('/login')}
  return <div className="min-h-screen md:flex"><aside className={`${open?'block':'hidden'} md:flex fixed md:sticky top-0 z-30 h-screen w-64 flex-col border-r border-white/10 bg-[#0c0d19] p-5`}>
  <div className="mb-10 flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-violet-500/20 text-violet-300"><Command/></div><div><div className="font-bold tracking-[.22em]">MONOLOGUE</div><div className="text-[10px] tracking-[.2em] text-violet-300">THINK · PLAN · DO</div></div><button className="ml-auto md:hidden" onClick={()=>setOpen(false)}><X/></button></div>
  <div className="mb-3 text-xs uppercase tracking-widest text-slate-500">Workspace</div><nav className="space-y-1">{links.map(([to,label,Icon])=><NavLink end={to==='/app'} onClick={()=>setOpen(false)} key={to} to={to} className={({isActive})=>`flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition ${isActive?'bg-violet-500/15 text-violet-200':'text-slate-400 hover:bg-white/5 hover:text-white'}`}><Icon size={18}/>{label}</NavLink>)}</nav>

@@ -1,4 +1,8 @@
-import{useState}from'react';import{Link,useNavigate}from'react-router-dom';import{Eye,EyeOff,ArrowLeft}from'lucide-react';import api from'../api';import{useAuth}from'../context/AuthContext';import toast from'react-hot-toast';
+import{useState}from'react';
+import{Link,useNavigate}from'react-router-dom';
+import{Eye,EyeOff,ArrowLeft}from'lucide-react';
+import api from'../api';import{useAuth}from'../context/AuthContext';
+import toast from'react-hot-toast';
 export default function Auth({mode}){const[form,setForm]=useState({name:'',email:'',password:'',otp:''}),[step,setStep]=useState(mode==='register'?'form':'form'),[show,setShow]=useState(false),[busy,setBusy]=useState(false);const{setUser}=useAuth(),nav=useNavigate();const register=mode==='register';
  const change=e=>setForm({...form,[e.target.name]:e.target.value});
  async function submit(e){e.preventDefault();setBusy(true);try{

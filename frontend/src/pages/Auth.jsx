@@ -6,10 +6,26 @@ import toast from'react-hot-toast';
 export default function Auth({mode}){const[form,setForm]=useState({name:'',email:'',password:'',otp:''}),[step,setStep]=useState(mode==='register'?'form':'form'),[show,setShow]=useState(false),[busy,setBusy]=useState(false);const{setUser}=useAuth(),nav=useNavigate();const register=mode==='register';
  const change=e=>setForm({...form,[e.target.name]:e.target.value});
  async function submit(e){e.preventDefault();setBusy(true);try{
- if(register&&step==='form'){await api.post('/auth/register',form);setStep('otp');toast.success('Verification code sent.');}
- else if(register){const r=await api.post('/auth/verify-otp',{email:form.email,otp:form.otp});setUser(r.data.user);nav('/app');}
- else{const r=await api.post('/auth/login',{email:form.email,password:form.password});setUser(r.data.user);nav('/app');}
- }catch(err){toast.error(err.response?.data?.message||'Something went wrong.')}finally{setBusy(false)}}
+ if(register&&step==='form'){
+  await api.post('/auth/register',form);
+  setStep('otp');
+  toast.success('Verification code sent.');
+ }
+ else if(register){
+  const r=await api.post('/auth/verify-otp',{email:form.email,otp:form.otp});
+  setUser(r.data.user);
+  nav('/app');
+ }
+ else{
+  const r=await api.post('/auth/login',{email:form.email,password:form.password});
+  setUser(r.data.user);nav('/app');
+ }
+ }catch(err){
+  toast.error(err.response?.data?.message||'Something went wrong.')
+ }finally{
+  setBusy(false)
+ }
+ }
  return <div className="grid min-h-screen place-items-center px-5 py-12"><div className="panel w-full max-w-md p-7 md:p-9"><Link to="/" className="mb-8 inline-flex items-center gap-2 text-xs text-slate-400"><ArrowLeft size={14}/> Back to home</Link><div className="mb-2 text-xs tracking-[.25em] text-violet-300">MONOLOGUE</div><h1 className="text-3xl font-semibold">{register?(step==='otp'?'Verify your email':'Create your account'):'Welcome back'}</h1><p className="mb-7 mt-2 text-sm text-slate-400">{register?(step==='otp'?`Enter the 6-digit code sent to ${form.email}.`:'Start turning plans into progress.'):'Log in to continue your momentum.'}</p>
  <form onSubmit={submit} className="space-y-4">{register&&step==='form'&&<label className="block text-sm text-slate-300">Full name<input className="field mt-2" name="name" value={form.name} onChange={change} required maxLength="80" placeholder="Your name"/></label>}
  <label className="block text-sm text-slate-300">Email address<input className="field mt-2" type="email" name="email" value={form.email} onChange={change} required placeholder="you@example.com" disabled={step==='otp'}/></label>

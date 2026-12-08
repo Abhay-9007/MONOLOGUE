@@ -1,6 +1,12 @@
-import{useEffect,useState}from'react';import{Link}from'react-router-dom';import{CheckCircle2,Clock3,ListTodo,AlertCircle,Plus,Sparkles,ArrowUpRight}from'lucide-react';import api from'../api';import{useAuth}from'../context/AuthContext';
-export default function Dashboard(){const{user}=useAuth();const[stats,setStats]=useState(null),[tasks,setTasks]=useState([]),[loading,setLoading]=useState(true);
- useEffect(()=>{Promise.all([api.get('/analytics/overview'),api.get('/tasks')]).then(([a,t])=>{setStats(a.data.stats);setTasks(t.data.tasks.filter(x=>x.status!=='Completed').slice(0,5))}).finally(()=>setLoading(false))},[]);
+import{useEffect,useState}from'react';
+import{Link}from'react-router-dom';
+import{CheckCircle2,Clock3,ListTodo,AlertCircle,Plus,Sparkles,ArrowUpRight}from'lucide-react';
+import api from'../api';
+import{useAuth}from'../context/AuthContext';
+export default function Dashboard(){
+ const{user}=useAuth();const[stats,setStats]=useState(null),[tasks,setTasks]=useState([]),[loading,setLoading]=useState(true);
+ useEffect(()=>{
+  Promise.all([api.get('/analytics/overview'),api.get('/tasks')]).then(([a,t])=>{setStats(a.data.stats);setTasks(t.data.tasks.filter(x=>x.status!=='Completed').slice(0,5))}).finally(()=>setLoading(false))},[]);
  const hour=new Date().getHours(),greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
  return <div><div className="mb-8 flex flex-wrap items-end justify-between gap-4"><div><div className="text-sm text-violet-300">{greeting}, {user?.name?.split(' ')[0]} ✦</div><h1 className="mt-2 text-3xl font-semibold md:text-4xl">Let's make today count.</h1><p className="mt-2 text-sm text-slate-400">A little progress, consistently, creates remarkable results.</p></div><Link to="/app/tasks" className="btn"><Plus size={17}/> New task</Link></div>
  {loading?<div className="muted">Loading your workspace…</div>:<><div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">{[[ListTodo,'Total tasks',stats?.total||0], [CheckCircle2,'Completed',stats?.completed||0],[Clock3,'In progress',stats?.pending||0],[AlertCircle,'Overdue',stats?.overdue||0]].map(([I,l,n])=><div className="panel p-5" key={l}><div className="flex items-center justify-between text-slate-400"><span className="text-sm">{l}</span><I size={18} className="text-violet-300"/></div><div className="mt-4 text-3xl font-semibold">{n}</div><div className="mt-2 text-xs text-slate-500">Your personal workspace</div></div>)}</div>

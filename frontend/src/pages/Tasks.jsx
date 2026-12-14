@@ -2,7 +2,8 @@ import{useEffect,useState}from'react';
 import{Plus,Search,Trash2,Check,Edit3,X}from'lucide-react';
 import api from'../api';import toast from'react-hot-toast';
 const empty={title:'',description:'',category:'Study',priority:'Medium',status:'Not Started',dueDate:'',estimatedDuration:30};
-export default function Tasks(){const[tasks,setTasks]=useState([]),[form,setForm]=useState(empty),[editing,setEditing]=useState(null),[show,setShow]=useState(false),[search,setSearch]=useState('');
+export default function Tasks(){
+ const[tasks,setTasks]=useState([]),[form,setForm]=useState(empty),[editing,setEditing]=useState(null),[show,setShow]=useState(false),[search,setSearch]=useState('');
  async function load(){const r=await api.get('/tasks');setTasks(r.data.tasks)}useEffect(()=>{load()},[]);
  async function save(e){e.preventDefault();try{if(editing)await api.put(`/tasks/${editing}`,form);else await api.post('/tasks',form);toast.success(editing?'Task updated':'Task created');setShow(false);setEditing(null);setForm(empty);load()}catch(e){toast.error(e.response?.data?.message||'Could not save task.')}}
  async function toggle(t){const status=t.status==='Completed'?'Not Started':'Completed';try{await api.patch(`/tasks/${t._id}`,{status});load()}catch{toast.error('Could not update task.')}}

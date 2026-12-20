@@ -1,5 +1,9 @@
-import{useState}from'react';import{Sparkles,Send,Plus,BrainCircuit,Copy}from'lucide-react';import api from'../api';import toast from'react-hot-toast';
-export default function AI(){const[messages,setMessages]=useState([{role:'assistant',content:'Hi! I’m MONOLOGUE AI. Tell me what you’re working on, and I’ll help you turn it into clear next steps.'}]),[input,setInput]=useState(''),[busy,setBusy]=useState(false),[conversationId,setConversationId]=useState(null);
+import{useState}from'react';
+import{Sparkles,Send,Plus,BrainCircuit,Copy}from'lucide-react';
+import api from'../api';
+import toast from'react-hot-toast';
+export default function AI(){
+ const[messages,setMessages]=useState([{role:'assistant',content:'Hi! I’m MONOLOGUE AI. Tell me what you’re working on, and I’ll help you turn it into clear next steps.'}]),[input,setInput]=useState(''),[busy,setBusy]=useState(false),[conversationId,setConversationId]=useState(null);
  async function send(text=input){if(!text.trim()||busy)return;const next=[...messages,{role:'user',content:text}];setMessages(next);setInput('');setBusy(true);try{const r=await api.post('/ai/chat',{message:text,conversationId});setConversationId(r.data.conversationId);setMessages([...next,{role:'assistant',content:r.data.answer}])}catch(e){toast.error(e.response?.data?.message||'AI request failed. Configure your Gemini API key.');setMessages([...next,{role:'assistant',content:'I could not reach the AI service. Please check the backend AI configuration and try again.'}])}finally{setBusy(false)}}
  const suggestions=['Help me prioritize today’s tasks','Break my final-year project into steps','How can I avoid procrastination?'];
  return <div className="mx-auto max-w-4xl"><div className="mb-6"><div className="flex items-center gap-2 text-violet-300"><Sparkles size={18}/><span className="text-xs tracking-[.2em]">YOUR PRODUCTIVITY COMPANION</span></div><h1 className="mt-2 text-3xl font-semibold">MONOLOGUE AI</h1><p className="mt-2 text-sm text-slate-400">Think clearly. Plan realistically. Make progress.</p></div>

@@ -5,7 +5,7 @@ import api from'../api';
 import{useAuth}from'../context/AuthContext';
 export default function Dashboard(){
  const{user}=useAuth();
- const[stats,setStats]=useState(null),[tasks,setTasks]=useState([]),[loading,setLoading]=useState(true);
+ const[stats,setStats] = useState(null),[tasks,setTasks]=useState([]),[loading,setLoading]=useState(true);
  useEffect(()=>{
   Promise.all([api.get('/analytics/overview'),api.get('/tasks')]).then(([a,t])=>{setStats(a.data.stats);setTasks(t.data.tasks.filter(x=>x.status!=='Completed').slice(0,5))}).finally(()=>setLoading(false))},[]);
  const hour=new Date().getHours(),greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
